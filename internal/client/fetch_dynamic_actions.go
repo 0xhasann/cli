@@ -20,10 +20,13 @@ func (c CodecraftersClient) FetchDynamicActions(eventName string, eventParams ma
 		queryParams[fmt.Sprintf("event_params[%s]", key)] = fmt.Sprintf("%v", value)
 	}
 
-	response, err := grequests.Get(fmt.Sprintf("%s/services/cli/fetch_dynamic_actions", c.ServerUrl), &grequests.RequestOptions{
-		Params:  queryParams,
-		Headers: c.headers(),
-	})
+	opts := c.requestOptions()
+	opts.Params = queryParams
+
+	response, err := grequests.Get(
+		fmt.Sprintf("%s/services/cli/fetch_dynamic_actions", c.ServerUrl),
+		opts,
+	)
 
 	if err != nil {
 		return FetchDynamicActionsResponse{}, fmt.Errorf("failed to fetch dynamic actions from CodeCrafters: %s", err)

@@ -50,12 +50,15 @@ func (c CodecraftersClient) FetchSubmission(submissionId string) (FetchSubmissio
 func (c CodecraftersClient) doFetchSubmission(submissionId string) (FetchSubmissionResponse, error) {
 	utils.Logger.Debug().Msgf("GET /services/cli/fetch_submission?submission_id=%s", submissionId)
 
-	response, err := grequests.Get(fmt.Sprintf("%s/services/cli/fetch_submission", c.ServerUrl), &grequests.RequestOptions{
-		Params: map[string]string{
-			"submission_id": submissionId,
-		},
-		Headers: c.headers(),
-	})
+	opts := c.requestOptions()
+	opts.Params = map[string]string{
+		"submission_id": submissionId,
+	}
+
+	response, err := grequests.Get(
+		fmt.Sprintf("%s/services/cli/fetch_submission", c.ServerUrl),
+		opts,
+	)
 
 	if err != nil {
 		return FetchSubmissionResponse{}, fmt.Errorf("failed to fetch submission result from CodeCrafters: %s", err)

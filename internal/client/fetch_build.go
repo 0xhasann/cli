@@ -53,12 +53,13 @@ func (c CodecraftersClient) FetchBuild(buildId string) (FetchBuildStatusResponse
 }
 
 func (c CodecraftersClient) doFetchBuild(buildId string) (FetchBuildStatusResponse, error) {
-	response, err := grequests.Get(fmt.Sprintf("%s/services/cli/fetch_test_runner_build", c.ServerUrl), &grequests.RequestOptions{
-		Params: map[string]string{
-			"test_runner_build_id": buildId,
-		},
-		Headers: c.headers(),
-	})
+	opts := c.requestOptions()
+	opts.Params = map[string]string{
+		"test_runner_build_id": buildId,
+	}
+	response, err := grequests.Get(fmt.Sprintf("%s/services/cli/fetch_test_runner_build", c.ServerUrl), 
+		opts,
+	)
 
 	if err != nil {
 		return FetchBuildStatusResponse{}, fmt.Errorf("failed to fetch build result from CodeCrafters: %s", err)

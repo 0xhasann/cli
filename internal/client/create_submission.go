@@ -22,15 +22,17 @@ type CreateSubmissionResponse struct {
 }
 
 func (c CodecraftersClient) CreateSubmission(repositoryId string, commitSha string, command string, stageSelectionStrategy string) (CreateSubmissionResponse, error) {
-	response, err := grequests.Post(c.ServerUrl+"/services/cli/create_submission", &grequests.RequestOptions{
-		JSON: map[string]interface{}{
-			"repository_id":            repositoryId,
-			"commit_sha":               commitSha,
-			"command":                  command,
-			"stage_selection_strategy": stageSelectionStrategy,
-		},
-		Headers: c.headers(),
-	})
+	opts := c.requestOptions()
+	opts.JSON = map[string]interface{}{
+		"repository_id":            repositoryId,
+		"commit_sha":               commitSha,
+		"command":                  command,
+		"stage_selection_strategy": stageSelectionStrategy,
+	}
+
+	response, err := grequests.Post(c.ServerUrl+"/services/cli/create_submission",
+		opts,
+	)
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to submit code to CodeCrafters: %s\n", err)

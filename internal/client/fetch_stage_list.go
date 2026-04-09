@@ -25,12 +25,13 @@ type FetchStageListResponse struct {
 }
 
 func (c CodecraftersClient) FetchStageList(repositoryId string) (FetchStageListResponse, error) {
-	response, err := grequests.Get(fmt.Sprintf("%s/services/cli/fetch_stage_list", c.ServerUrl), &grequests.RequestOptions{
-		Params: map[string]string{
-			"repository_id": repositoryId,
-		},
-		Headers: c.headers(),
-	})
+	opts := c.requestOptions()
+	opts.Params = map[string]string{
+		"repository_id": repositoryId,
+	}
+	response, err := grequests.Get(fmt.Sprintf("%s/services/cli/fetch_stage_list", c.ServerUrl),
+		opts,
+	)
 
 	if err != nil {
 		return FetchStageListResponse{}, fmt.Errorf("failed to fetch stage list from CodeCrafters: %s", err)

@@ -17,12 +17,14 @@ type FetchAutofixRequestResponse struct {
 func (c CodecraftersClient) FetchAutofixRequest(submissionId string) (FetchAutofixRequestResponse, error) {
 	utils.Logger.Debug().Msgf("GET /services/cli/fetch_autofix_request?submission_id=%s", submissionId)
 
-	response, err := grequests.Get(fmt.Sprintf("%s/services/cli/fetch_autofix_request", c.ServerUrl), &grequests.RequestOptions{
-		Params: map[string]string{
-			"submission_id": submissionId,
-		},
-		Headers: c.headers(),
-	})
+	opts := c.requestOptions()
+	opts.Params = map[string]string{
+		"submission_id": submissionId,
+	}
+
+	response, err := grequests.Get(fmt.Sprintf("%s/services/cli/fetch_autofix_request", c.ServerUrl),
+		opts,
+	)
 
 	if err != nil {
 		return FetchAutofixRequestResponse{}, fmt.Errorf("failed to fetch autofix request status from CodeCrafters: %s", err)

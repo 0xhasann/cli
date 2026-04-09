@@ -14,12 +14,13 @@ type UpdateBuildpackResponse struct {
 }
 
 func (c CodecraftersClient) UpdateBuildpack(repositoryId string) (UpdateBuildpackResponse, error) {
-	response, err := grequests.Post(fmt.Sprintf("%s/services/cli/update_buildpack", c.ServerUrl), &grequests.RequestOptions{
-		JSON: map[string]interface{}{
-			"repository_id": repositoryId,
-		},
-		Headers: c.headers(),
-	})
+	opts := c.requestOptions()
+	opts.JSON = map[string]interface{}{
+		"repository_id": repositoryId,
+	}
+	response, err := grequests.Post(fmt.Sprintf("%s/services/cli/update_buildpack", c.ServerUrl),
+		opts,
+	)
 
 	if err != nil {
 		return UpdateBuildpackResponse{}, fmt.Errorf("failed to update buildpack: %s", err)

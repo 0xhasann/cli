@@ -14,12 +14,13 @@ type FetchRepositoryBuildpackResponse struct {
 }
 
 func (c CodecraftersClient) FetchRepositoryBuildpack(repositoryId string) (FetchRepositoryBuildpackResponse, error) {
-	response, err := grequests.Get(fmt.Sprintf("%s/services/cli/fetch_repository_buildpack", c.ServerUrl), &grequests.RequestOptions{
-		Params: map[string]string{
-			"repository_id": repositoryId,
-		},
-		Headers: c.headers(),
-	})
+	opts := c.requestOptions()
+	opts.Params = map[string]string{
+		"repository_id": repositoryId,
+	}
+	response, err := grequests.Get(fmt.Sprintf("%s/services/cli/fetch_repository_buildpack", c.ServerUrl),
+		opts,
+	)
 
 	if err != nil {
 		return FetchRepositoryBuildpackResponse{}, fmt.Errorf("failed to fetch repository buildpack from CodeCrafters: %s", err)
