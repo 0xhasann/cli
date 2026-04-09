@@ -12,16 +12,13 @@ type PingResponse struct {
 }
 
 func (c CodecraftersClient) Ping(repositoryId string) (PingResponse, error) {
-	
-		opts := c.requestOptions()
+	opts := c.requestOptions()
 	opts.JSON = map[string]interface{}{
 		"repository_id": repositoryId,
 	}
 	response, err := grequests.Post(c.ServerUrl+"/services/cli/ping",
 		opts,
 	)
-
-	
 
 	if err != nil {
 		return PingResponse{}, fmt.Errorf("failed to ping CodeCrafters: %s", err)

@@ -15,15 +15,12 @@ type FetchBuildpacksResponse struct {
 
 func (c CodecraftersClient) FetchBuildpacks(repositoryId string) (FetchBuildpacksResponse, error) {
 	opts := c.requestOptions()
-	opts.Params  = map[string]string{
+	opts.Params = map[string]string{
 		"repository_id": repositoryId,
 	}
-	response, err := grequests.Get(fmt.Sprintf("%s/services/cli/fetch_buildpacks", c.ServerUrl), &grequests.RequestOptions{
-		Params: map[string]string{
-			"repository_id": repositoryId,
-		},
-		Headers: c.headers(),
-	})
+	response, err := grequests.Get(fmt.Sprintf("%s/services/cli/fetch_buildpacks", c.ServerUrl),
+		opts,
+	)
 
 	if err != nil {
 		return FetchBuildpacksResponse{}, fmt.Errorf("failed to fetch buildpacks from CodeCrafters: %s", err)
